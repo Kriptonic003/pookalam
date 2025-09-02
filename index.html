@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Emoji Pookalam</title>
+    <style>
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        background: linear-gradient(
+          -45deg,
+          #ffeb3b,
+          #ff5722,
+          #4caf50,
+          #2196f3,
+          #e91e63,
+          #ff9800
+        );
+        background-size: 600% 600%;
+        animation: gradientBG 8s ease infinite;
+        font-family: Arial, sans-serif;
+        overflow: hidden;
+        position: relative;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Floating transparent flowers */
+      .floating-flower {
+        position: absolute;
+        font-size: 60px;
+        opacity: 0.15;
+        animation: float 20s linear infinite;
+        user-select: none;
+        pointer-events: none;
+      }
+
+      @keyframes float {
+        from {
+          transform: translateY(100vh) rotate(0deg);
+        }
+        to {
+          transform: translateY(-120vh) rotate(360deg);
+        }
+      }
+
+      /* Maveli Background */
+      .maveli {
+        position: absolute;
+        bottom: 10px;
+        right: 20px;
+        width: 220px;
+        height: auto;
+        z-index: 0; /* behind content */
+      }
+
+      #pookalam {
+        position: relative;
+        width: 800px;
+        height: 800px;
+        border-radius: 50%;
+        display: none;
+        justify-content: center;
+        align-items: center;
+        font-size: 34px;
+        animation: rotatePookalam 40s linear infinite;
+        z-index: 1; /* above Maveli */
+      }
+
+      @keyframes rotatePookalam {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      .flower {
+        position: absolute;
+        transform: translate(-50%, -50%);
+
+        filter: none;
+
+        transition: transform 0.3s;
+      }
+
+      .flower:hover {
+        transform: translate(-50%, -50%) scale(1.3);
+      }
+
+      button {
+        padding: 14px 30px;
+        font-size: 20px;
+        border: none;
+        border-radius: 10px;
+        background: #ff5722;
+        color: white;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        transition: 0.3s;
+        z-index: 2;
+      }
+
+      button:hover {
+        background: #e91e63;
+        transform: scale(1.08);
+      }
+
+      #backBtn {
+        display: none;
+      }
+
+      /* Glowing Happy Onam */
+      h1 {
+        font-size: 48px;
+        color: #fff;
+        text-shadow: 0 0 15px #ff0, 0 0 30px #ff5722, 0 0 45px #e91e63;
+        animation: glow 2s infinite alternate;
+        z-index: 2;
+      }
+
+      @keyframes glow {
+        from {
+          text-shadow: 0 0 15px #ff0, 0 0 30px #ff5722;
+        }
+        to {
+          text-shadow: 0 0 25px #e91e63, 0 0 50px #2196f3;
+        }
+      }
+
+      /* Footer only on landing page */
+      footer {
+        position: absolute;
+        bottom: 10px;
+        font-size: 16px;
+        color: white;
+        text-shadow: 0 0 5px black;
+        z-index: 2;
+      }
+
+      #pookalamPage footer {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <h1 id="landingTitle">✨ Happy Onam ✨</h1>
+    <img src="maveli.png" alt="Maveli" class="maveli" />
+
+    <!-- Floating Flowers -->
+    <div id="floatingFlowers"></div>
+
+    <button id="viewBtn" onclick="showPookalam()">🌸 View Pookalam 🌼</button>
+    <div id="pookalam"></div>
+    <button id="backBtn" onclick="goBack()">⬅️ Go Back</button>
+
+    <footer id="landingFooter">🌿 Designed with love for Onam 🌸</footer>
+
+    <script>
+      const flowers = [
+        '💐',
+        '🌸',
+        '💮',
+        '☀️',
+        '🪷',
+        '🌹',
+        '🌼',
+        '🌻',
+        '🌷',
+        '🍀',
+        '🌺',
+        '🪻',
+        '🏵️',
+      ];
+      const pookalam = document.getElementById('pookalam');
+      const viewBtn = document.getElementById('viewBtn');
+      const backBtn = document.getElementById('backBtn');
+      const landingTitle = document.getElementById('landingTitle');
+      const landingFooter = document.getElementById('landingFooter');
+      const floatingFlowers = document.getElementById('floatingFlowers');
+
+      function flowerCircle(radius, count, emojis) {
+        for (let i = 0; i < count; i++) {
+          let angle = ((2 * Math.PI) / count) * i;
+          let x = 400 + radius * Math.cos(angle);
+          let y = 400 + radius * Math.sin(angle);
+          let span = document.createElement('span');
+          span.className = 'flower';
+          span.textContent = emojis[i % emojis.length];
+          span.style.left = x + 'px';
+          span.style.top = y + 'px';
+          pookalam.appendChild(span);
+        }
+      }
+
+      function buildPookalam() {
+        pookalam.innerHTML = '';
+        flowerCircle(370, 52, ['🌻', '🌸', '🌺']);
+        flowerCircle(320, 46, ['🌼', '🌷', '🌹']);
+        flowerCircle(270, 40, ['🪷', '💮', '🌺']);
+        flowerCircle(220, 34, ['🍀', '🏵️', '🌸']);
+        flowerCircle(170, 28, ['🪻', '☀️', '🌼']);
+        flowerCircle(120, 20, ['💐', '🌸', '🌺']);
+        flowerCircle(70, 12, ['🌹', '🌻', '🌷']);
+        flowerCircle(0, 1, ['💮']); // center
+      }
+
+      function showPookalam() {
+        buildPookalam();
+        pookalam.style.display = 'flex';
+        viewBtn.style.display = 'none';
+        backBtn.style.display = 'block';
+        landingTitle.style.display = 'none';
+        landingFooter.style.display = 'none';
+        floatingFlowers.style.display = 'none';
+      }
+
+      function goBack() {
+        pookalam.style.display = 'none';
+        viewBtn.style.display = 'block';
+        backBtn.style.display = 'none';
+        landingTitle.style.display = 'block';
+        landingFooter.style.display = 'block';
+        floatingFlowers.style.display = 'block';
+      }
+
+      // Create floating flowers
+      function createFloatingFlowers() {
+        for (let i = 0; i < 15; i++) {
+          let span = document.createElement('span');
+          span.className = 'floating-flower';
+          span.textContent =
+            flowers[Math.floor(Math.random() * flowers.length)];
+          span.style.left = Math.random() * 100 + 'vw';
+          span.style.animationDuration = 15 + Math.random() * 15 + 's';
+          span.style.fontSize = 40 + Math.random() * 40 + 'px';
+          floatingFlowers.appendChild(span);
+        }
+      }
+      createFloatingFlowers();
+    </script>
+  </body>
+</html>
