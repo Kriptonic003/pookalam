@@ -160,6 +160,12 @@
     </style>
   </head>
   <body>
+    <!-- Background Music (plays only on Pookalam view) -->
+    <audio id="bgMusic" loop>
+      <source src="onam.mpeg" type="audio/mpeg" />
+      Your browser does not support the audio element.
+    </audio>
+
     <h1 id="landingTitle">✨ Happy Onam ✨</h1>
     <img src="maveli.png" alt="Maveli" class="maveli" />
 
@@ -194,6 +200,7 @@
       const landingTitle = document.getElementById('landingTitle');
       const landingFooter = document.getElementById('landingFooter');
       const floatingFlowers = document.getElementById('floatingFlowers');
+      const bgMusic = document.getElementById('bgMusic');
 
       function flowerCircle(radius, count, emojis) {
         for (let i = 0; i < count; i++) {
@@ -229,6 +236,11 @@
         landingTitle.style.display = 'none';
         landingFooter.style.display = 'none';
         floatingFlowers.style.display = 'none';
+        // Start music on user interaction
+        if (bgMusic) {
+          bgMusic.currentTime = 0;
+          bgMusic.play().catch(() => {});
+        }
       }
 
       function goBack() {
@@ -238,6 +250,11 @@
         landingTitle.style.display = 'block';
         landingFooter.style.display = 'block';
         floatingFlowers.style.display = 'block';
+        // Stop music when leaving Pookalam view
+        if (bgMusic) {
+          bgMusic.pause();
+          bgMusic.currentTime = 0;
+        }
       }
 
       // Create floating flowers

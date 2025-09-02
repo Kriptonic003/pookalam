@@ -13,6 +13,8 @@ A web-based dynamic pookalam (floral rangoli) made using HTML, CSS, and JavaScri
 - Dynamic flower arrangement (not static images).
 - Vibrant animated gradient background.
 - "View Pookalam" button to enter pookalam page and "Go Back" button to return.
+- Background music (`onam.mpeg`) that starts when you click "View Pookalam" and
+  pauses/resets on "Go Back".
 - Responsive design, works on all screen sizes.
 
 ## Tech Stack
@@ -22,11 +24,19 @@ A web-based dynamic pookalam (floral rangoli) made using HTML, CSS, and JavaScri
 
 ## How to Run
 1. Clone or download the repository.
-2. Save all files including `maveli.png` in the same folder.
+2. Save all files including `maveli.png` and `onam.mpeg` in the same folder.
 3. Open `index.html` in a browser.
 
+### Music behavior and customization
+- The audio element is defined in `index.html` with `id="bgMusic"` and does not
+  autoplay on load. It starts on user interaction when "View Pookalam" is
+  clicked, and stops when "Go Back" is clicked.
+- To replace the music, swap the `onam.mpeg` file in the project root or change
+  the `<source src="onam.mpeg" type="audio/mpeg" />` path in `index.html`.
+- If you prefer autoplay on page load (not recommended due to browser policies),
+  add the `autoplay` attribute to the `<audio id="bgMusic" ...>` tag.
+
 ## Future Improvements
-- Add interactive music for Onam background.
 - Option to customize flowers and colors.
 - Export pookalam as an image.
 
